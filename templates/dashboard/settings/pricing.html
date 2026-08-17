@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pricing Settings - Tendani Shuttle & Tours{% endblock %}
+{% block page_title %}Pricing Settings{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        {% include 'dashboard/settings/sidebar.html' with active='pricing' %}
+    </div>
+    <div class="col-md-9">
+        <div class="card-custom">
+            <h4 class="mb-3"><i class="fas fa-dollar-sign me-2" style="color: var(--accent-color);"></i>Pricing Settings</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Base Fare Per Km (R)</label>
+                    <input type="number" step="0.01" name="base_fare_per_km" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" value="{{ settings.base_fare_per_km }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Airport Transfer Fixed Rate (R)</label>
+                    <input type="number" step="0.01" name="airport_transfer_fixed_rate" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" value="{{ settings.airport_transfer_fixed_rate }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Waiting Time Charge Per Minute (R)</label>
+                    <input type="number" step="0.01" name="waiting_time_charge_per_minute" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" value="{{ settings.waiting_time_charge_per_minute }}">
+                </div>
+                <button type="submit" class="btn btn-custom">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

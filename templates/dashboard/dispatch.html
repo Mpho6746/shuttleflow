@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="fas fa-satellite-dish me-2"></i>Dispatch</h2>
+        <p class="text-secondary mb-0">Track and update trip status in real time.</p>
+    </div>
+</div>
+<div class="card-custom">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Pickup Time</th>
+                    <th>Route</th>
+                    <th>Vehicle</th>
+                    <th>Driver</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for trip in trips %}
+                <tr id="trip-row-{{ trip.id }}">
+                    <td>#{{ trip.id }}</td>
+                    <td>{{ trip.pickup_time|date:"d M Y H:i" }}</td>
+                    <td>{{ trip.pickup_location }} <i class="fas fa-arrow-right mx-1"></i> {{ trip.dropoff_location }}</td>
+                    <td>{{ trip.vehicle }}</td>
+                    <td>{{ trip.driver|default:"Unassigned" }}</td>
+                    <td>
+                        <span class="badge-status badge-{{ trip.status }}" id="status-badge-{{ trip.id }}">
+                            {{ trip.get_status_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <select class="form-select form-select-sm status-select" data-trip-id="{{ trip.id }}" style="width: auto; display: inline-block;">
+                            <option value="scheduled" {% if trip.status == "scheduled" %}selected{% endif %}>Scheduled</option>
+                            <option value="pending" {% if trip.status == "pending" %}selected{% endif %}>Pending</option>
+                            <option value="in_progress" {% if trip.status == "in_progress" %}selected{% endif %}>In Progress</option>
+                            <option value="completed" {% if trip.status == "completed" %}selected{% endif %}>Completed</option>
+                            <option value="cancelled" {% if trip.status == "cancelled" %}selected{% endif %}>Cancelled</option>
+                        </select>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-secondary py-3">No active trips right now.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+            if (cookie.startsWith(name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+const csrftoken = getCookie('csrftoken');
+
+document.querySelectorAll('.status-select').forEach(function(select) {
+    select.addEventListener('change', function() {
+        const tripId = this.dataset.tripId;
+        const newStatus = this.value;
+
+        fetch(`/api/update-trip-status/${tripId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': csrftoken
+            },
+            body: `status=${newStatus}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const badge = document.getElementById(`status-badge-${tripId}`);
+                badge.textContent = this.options[this.selectedIndex].text;
+                badge.className = `badge-status badge-${newStatus}`;
+            } else {
+                alert('Failed to update status');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error updating status');
+        });
+    });
+});
+</script>
+{% endblock %}

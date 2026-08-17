@@ -1,0 +1,400 @@
+@"
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ShuttleFlow - Dashboard{% endblock %}</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: #1c2333;
+            --bg-sidebar: #0d1117;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --border-color: #30363d;
+            --accent-color: #58a6ff;
+            --success-color: #3fb950;
+            --warning-color: #d29922;
+            --danger-color: #f85149;
+            --sidebar-width: 250px;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            min-height: 100vh;
+            display: flex;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        
+        .sidebar-brand {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar-brand h4 { color: var(--text-primary); font-weight: 700; }
+        .sidebar-brand h4 i { color: var(--accent-color); }
+        .sidebar-brand small { color: var(--text-secondary); font-size: 0.75rem; }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar-menu .menu-label {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .sidebar-menu .menu-item {
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .sidebar-menu .menu-item:hover {
+            background-color: rgba(88, 166, 255, 0.05);
+            color: var(--text-primary);
+        }
+        
+        .sidebar-menu .menu-item.active {
+            border-left-color: var(--accent-color);
+            color: var(--text-primary);
+            background-color: rgba(88, 166, 255, 0.05);
+        }
+        
+        .sidebar-menu .menu-item i { width: 20px; font-size: 0.9rem; }
+        .sidebar-menu .menu-item .badge { margin-left: auto; font-size: 0.65rem; padding: 0.2rem 0.6rem; }
+        
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            min-height: 100vh;
+            padding: 0;
+        }
+        
+        .top-navbar {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        .top-navbar .page-title { font-size: 1.25rem; font-weight: 600; }
+        .top-navbar .navbar-right { display: flex; align-items: center; gap: 1.5rem; }
+        .top-navbar .navbar-right .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .top-navbar .navbar-right .theme-toggle:hover { color: var(--text-primary); }
+        
+        .top-navbar .navbar-right .user-info { display: flex; align-items: center; gap: 0.75rem; }
+        .top-navbar .navbar-right .user-info .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .content-area { padding: 2rem; }
+        
+        .card-custom {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: 100%;
+        }
+        
+        .btn-custom {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-custom:hover {
+            background-color: #1f6feb;
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .table-custom {
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        
+        .table-custom thead {
+            background-color: var(--bg-secondary);
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .table-custom tbody tr {
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .table-custom tbody tr:hover {
+            background-color: rgba(88, 166, 255, 0.05);
+        }
+        
+        .badge-status {
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .badge-scheduled { background-color: rgba(88, 166, 255, 0.15); color: var(--accent-color); }
+        .badge-active { background-color: rgba(63, 185, 80, 0.15); color: var(--success-color); }
+        .badge-maintenance { background-color: rgba(210, 153, 34, 0.15); color: var(--warning-color); }
+        .badge-inactive { background-color: rgba(248, 81, 73, 0.15); color: var(--danger-color); }
+        
+        .sidebar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            .sidebar-toggle { display: block; }
+            .top-navbar { padding: 0.75rem 1rem; }
+            .content-area { padding: 1rem; }
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <h4><i class="fas fa-bus"></i> ShuttleFlow</h4>
+            <small>v1.0.0</small>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="menu-label">Dashboard</li>
+            <li>
+                <a href="/" class="menu-item active">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+            </li>
+
+            <li class="menu-label mt-3">Operations</li>
+            <li><a href="{% url 'trips' %}" class="menu-item"><i class="fas fa-route"></i> Trips</a></li>
+            <li>
+                <a href="{% url 'bookings' %}" class="menu-item">
+    <i class="fas fa-ticket-alt"></i> Bookings
+    <span class="badge bg-danger">18</span>
+</a>
+            </li>
+            <li><a href="{% url 'dispatch' %}" class="menu-item"><i class="fas fa-truck"></i> Dispatch</a></li>
+
+            <li class="menu-label mt-3">Management</li>
+            <li><a href="{% url 'customers' %}" class="menu-item"><i class="fas fa-users"></i> Customers</a></li>
+            <li><a href="{% url 'drivers' %}" class="menu-item"><i class="fas fa-user-tie"></i> Drivers</a></li>
+            <li><a href="{% url 'vehicles' %}" class="menu-item"><i class="fas fa-bus"></i> Vehicles</a></li>
+            <li><a href="{% url 'routes' %}" class="menu-item"><i class="fas fa-map"></i> Routes</a></li>
+
+            <li class="menu-label mt-3">Finance</li>
+            <li><a href="{% url 'payments' %}" class="menu-item"><i class="fas fa-wallet"></i> Payments</a></li>
+            <li><a href="{% url 'invoices' %}" class="menu-item"><i class="fas fa-file-invoice"></i> Invoices</a></li>
+            <li><a href="{% url 'expenses' %}" class="menu-item"><i class="fas fa-receipt"></i> Expenses</a></li>
+            <li><a href="{% url 'reports' %}" class="menu-item"><i class="fas fa-chart-line"></i> Reports</a></li>
+
+            <li class="menu-label mt-3">System</li>
+            <li>
+                <a href="{% url 'settings_dashboard' %}" class="menu-item">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'users' %}" class="menu-item">
+                    <i class="fas fa-users-cog"></i> Users
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'roles' %}" class="menu-item">
+                    <i class="fas fa-lock"></i> Roles & Permissions
+                </a>
+            </li>
+            <li>
+                <form method="POST" action="{% url 'logout' %}" style="padding: 0 1.5rem;">
+                    {% csrf_token %}
+                    <button type="submit" class="menu-item" style="background: none; border: none; width: 100%; text-align: left; cursor: pointer;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <nav class="top-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <span class="page-title">{% block page_title %}Dashboard{% endblock %}</span>
+            </div>
+            <div class="navbar-right">
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <div class="user-info">
+                    <div class="avatar">{{ user.username|first|upper }}</div>
+                    <span class="d-none d-sm-inline">Welcome back, {{ user.username }}!</span>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Content -->
+        <div class="content-area">
+            {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-bs-theme', currentTheme);
+        updateThemeIcon(currentTheme);
+        applyTheme(currentTheme);
+        
+        function toggleTheme() {
+            const newTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+            applyTheme(newTheme);
+        }
+        
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('themeIcon');
+            icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+        
+        function applyTheme(theme) {
+            const root = document.documentElement;
+            if (theme === 'light') {
+                root.style.setProperty('--bg-primary', '#f6f8fa');
+                root.style.setProperty('--bg-secondary', '#ffffff');
+                root.style.setProperty('--bg-card', '#ffffff');
+                root.style.setProperty('--bg-sidebar', '#f6f8fa');
+                root.style.setProperty('--text-primary', '#24292f');
+                root.style.setProperty('--text-secondary', '#57606a');
+                root.style.setProperty('--border-color', '#d0d7de');
+            } else {
+                root.style.setProperty('--bg-primary', '#0d1117');
+                root.style.setProperty('--bg-secondary', '#161b22');
+                root.style.setProperty('--bg-card', '#1c2333');
+                root.style.setProperty('--bg-sidebar', '#0d1117');
+                root.style.setProperty('--text-primary', '#e6edf3');
+                root.style.setProperty('--text-secondary', '#8b949e');
+                root.style.setProperty('--border-color', '#30363d');
+            }
+        }
+        
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.sidebar-toggle');
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

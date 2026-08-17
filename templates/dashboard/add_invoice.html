@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="fas fa-file-invoice me-2"></i>Create Invoice</h2>
+        <p class="text-secondary mb-0">Generate an invoice for a customer booking.</p>
+    </div>
+    <a href="{% url 'invoices' %}" class="btn-custom">
+        <i class="fas fa-arrow-left me-2"></i>Back to Invoices
+    </a>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="card-custom">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Booking</label>
+                <select name="booking" class="form-select" required>
+                    <option value="">-- Select Booking --</option>
+                    {% for booking in bookings %}
+                    <option value="{{ booking.id }}">
+                        #{{ booking.id }} — {{ booking.customer_name }} (R{{ booking.total_amount }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Invoice Number</label>
+                <input type="text" name="invoice_number" class="form-control" placeholder="e.g. INV-1001" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Amount (R)</label>
+                <input type="number" name="amount" class="form-control" step="0.01" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Due Date</label>
+                <input type="date" name="due_date" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    {% for value, label in statuses %}
+                    <option value="{{ value }}" {% if value == "unpaid" %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Notes</label>
+                <textarea name="notes" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn-custom">
+                <i class="fas fa-check me-2"></i>Create Invoice
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

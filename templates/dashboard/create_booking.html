@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>
+                <i class="fas fa-ticket-alt"></i>
+                New Booking
+            </h2>
+            <p class="text-muted">
+                Create a booking for a customer
+            </p>
+        </div>
+
+        <a href="{% url 'bookings' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i>
+            Back to Bookings
+        </a>
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                Customer Details
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <!-- Customer Name -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Customer Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="customer_name"
+                            class="form-control"
+                            placeholder="Enter customer's full name"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- Phone -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Phone Number *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="customer_phone"
+                            class="form-control"
+                            placeholder="e.g. 0812345678"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="customer_email"
+                            class="form-control"
+                            placeholder="customer@email.com"
+                        >
+                    </div>
+
+
+                    <!-- Passenger Count -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Number of Passengers *
+                        </label>
+
+                        <input
+                            type="number"
+                            name="passenger_count"
+                            class="form-control"
+                            min="1"
+                            value="1"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <h5 class="mb-3">
+                    Trip Details
+                </h5>
+
+
+                <!-- Trip -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Select Trip *
+                    </label>
+
+                    <select
+                        name="trip"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            -- Select a trip --
+                        </option>
+
+                        {% for trip in trips %}
+
+                        <option value="{{ trip.id }}">
+
+                            {{ trip.pickup_location }}
+                            →
+                            {{ trip.dropoff_location }}
+
+                            |
+                            {{ trip.pickup_time|date:"d M Y H:i" }}
+
+                            |
+                            R{{ trip.fare_amount }}
+
+                        </option>
+
+                        {% empty %}
+
+                        <option value="">
+                            No upcoming trips available
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Special Requirements -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Special Requirements
+                    </label>
+
+                    <textarea
+                        name="special_requirements"
+                        class="form-control"
+                        rows="4"
+                        placeholder="Extra luggage, child seat, wheelchair access, etc."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Buttons -->
+
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        <i class="fas fa-check"></i>
+                        Create Booking
+                    </button>
+
+                    <a
+                        href="{% url 'bookings' %}"
+                        class="btn btn-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

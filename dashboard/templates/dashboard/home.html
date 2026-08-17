@@ -1,0 +1,176 @@
+@"
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ShuttleFlow - Dispatch Console{% endblock %}
+{% block page_title %}Dispatch Console{% endblock %}
+
+{% block content %}
+<!-- Welcome Banner -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-6 fw-bold">
+            <i class="fas fa-bus me-3" style="color: var(--accent-color);"></i>
+            ShuttleFlow Dispatch Console
+        </h1>
+        <p class="text-secondary">
+            <i class="far fa-calendar-alt me-2"></i>
+            {{ today_date|date:"l, F j, Y" }}
+        </p>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card-custom">
+            <h5 class="mb-3" style="color: var(--text-secondary);">
+                <i class="fas fa-bolt me-2" style="color: var(--accent-color);"></i>
+                Quick Actions
+            </h5>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="#" class="btn btn-custom">
+                    <i class="fas fa-phone me-2"></i> New Phone Booking
+                </a>
+                <a href="#" class="btn btn-custom">
+                    <i class="fas fa-calendar-plus me-2"></i> Schedule New Trip
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Today's Departures and Pulse -->
+<div class="row g-4 mb-4">
+    <!-- Today's Departures -->
+    <div class="col-md-6">
+        <div class="card-custom">
+            <h5 class="mb-3" style="color: var(--text-secondary);">
+                <i class="fas fa-clock me-2" style="color: var(--accent-color);"></i>
+                Today's Departures Sequence
+            </h5>
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Shuttle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for trip in trips_today %}
+                        <tr>
+                            <td><span class="fw-bold">{{ trip.departure_time|date:"H:i" }}</span></td>
+                            <td>
+                                <span class="badge-status badge-scheduled">
+                                    <i class="fas fa-bus me-1"></i>
+                                    {{ trip.vehicle.vehicle_number }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="2" class="text-center text-secondary py-3">
+                                <i class="fas fa-calendar-plus me-2"></i>
+                                No departures scheduled
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Pulse -->
+    <div class="col-md-6">
+        <div class="card-custom">
+            <h5 class="mb-3" style="color: var(--text-secondary);">
+                <i class="fas fa-heartbeat me-2" style="color: var(--accent-color);"></i>
+                Today's Pulse
+            </h5>
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="p-3 rounded-3 text-center" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+                        <div class="stat-label">
+                            <i class="fas fa-truck me-1"></i> ACTIVE FLEET
+                        </div>
+                        <div class="stat-number" style="font-size: 1.8rem;">{{ active_vehicles }}</div>
+                        <div class="text-secondary small">Vans online</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 rounded-3 text-center" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+                        <div class="stat-label">
+                            <i class="fas fa-route me-1"></i> SCHEDULED TRIPS
+                        </div>
+                        <div class="stat-number" style="font-size: 1.8rem;">{{ total_trips_today }}</div>
+                        <div class="text-secondary small">Today's trips</div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="p-3 rounded-3 text-center" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+                        <div class="stat-label">
+                            <i class="fas fa-users me-1"></i> TOTAL BOOKED SEATS
+                        </div>
+                        <div class="stat-number" style="font-size: 1.8rem;">{{ total_passengers_today }}</div>
+                        <div class="text-secondary small">Passengers today</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Fleet Log -->
+<div class="row">
+    <div class="col-12">
+        <div class="card-custom">
+            <h5 class="mb-3" style="color: var(--text-secondary);">
+                <i class="fas fa-clipboard-list me-2" style="color: var(--accent-color);"></i>
+                Fleet Log
+            </h5>
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th>Vehicle</th>
+                            <th>Number</th>
+                            <th>Capacity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for vehicle in fleet %}
+                        <tr>
+                            <td><i class="fas fa-bus me-2" style="color: var(--accent-color);"></i>{{ vehicle.name }}</td>
+                            <td>{{ vehicle.vehicle_number }}</td>
+                            <td><i class="fas fa-users me-1"></i>{{ vehicle.capacity }}</td>
+                            <td>
+                                <span class="badge-status badge-{{ vehicle.status }}">
+                                    {% if vehicle.status == 'active' %}
+                                        <i class="fas fa-circle text-success me-1" style="font-size: 0.5rem;"></i> Active
+                                    {% elif vehicle.status == 'maintenance' %}
+                                        <i class="fas fa-wrench me-1"></i> Maintenance
+                                    {% else %}
+                                        <i class="fas fa-circle text-danger me-1" style="font-size: 0.5rem;"></i> Inactive
+                                    {% endif %}
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-secondary py-3">
+                                <i class="fas fa-truck me-2"></i>
+                                No vehicles in the fleet
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+"@ | Out-File -FilePath templates\dashboard\home.html -Encoding UTF8

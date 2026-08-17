@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="fas fa-receipt me-2"></i>Record Expense</h2>
+        <p class="text-secondary mb-0">Log a business expense.</p>
+    </div>
+    <a href="{% url 'expenses' %}" class="btn-custom">
+        <i class="fas fa-arrow-left me-2"></i>Back to Expenses
+    </a>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="card-custom">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Category</label>
+                <select name="category" class="form-select" required>
+                    <option value="">-- Select Category --</option>
+                    {% for value, label in categories %}
+                    <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Amount (R)</label>
+                <input type="number" name="amount" class="form-control" step="0.01" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Vehicle (optional)</label>
+                <select name="vehicle" class="form-select">
+                    <option value="">-- None --</option>
+                    {% for vehicle in vehicles %}
+                    <option value="{{ vehicle.id }}">{{ vehicle }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Driver (optional)</label>
+                <select name="driver" class="form-select">
+                    <option value="">-- None --</option>
+                    {% for driver in drivers %}
+                    <option value="{{ driver.id }}">{{ driver }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Expense Date</label>
+                <input type="date" name="expense_date" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Description</label>
+                <input type="text" name="description" class="form-control" placeholder="e.g. Fuel top-up at Sasol">
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Notes</label>
+                <textarea name="notes" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn-custom">
+                <i class="fas fa-check me-2"></i>Record Expense
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Notification Settings - Tendani Shuttle & Tours{% endblock %}
+{% block page_title %}Notification Settings{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        {% include 'dashboard/settings/sidebar.html' with active='notifications' %}
+    </div>
+    <div class="col-md-9">
+        <div class="card-custom">
+            <h4 class="mb-3"><i class="fas fa-bell me-2" style="color: var(--accent-color);"></i>Notification Settings</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-check mb-3">
+                    <input type="checkbox" name="send_booking_confirmation" class="form-check-input" id="sendBookingConfirmation" {% if settings.send_booking_confirmation %}checked{% endif %}>
+                    <label class="form-check-label" for="sendBookingConfirmation">Send booking confirmation to customer</label>
+                </div>
+                <div class="form-check mb-3">
+                    <input type="checkbox" name="send_trip_reminders" class="form-check-input" id="sendTripReminders" {% if settings.send_trip_reminders %}checked{% endif %}>
+                    <label class="form-check-label" for="sendTripReminders">Send trip reminders</label>
+                </div>
+                <div class="form-check mb-3">
+                    <input type="checkbox" name="sms_notifications_enabled" class="form-check-input" id="smsEnabled" {% if settings.sms_notifications_enabled %}checked{% endif %}>
+                    <label class="form-check-label" for="smsEnabled">Enable SMS notifications</label>
+                </div>
+                <div class="form-check mb-3">
+                    <input type="checkbox" name="email_notifications_enabled" class="form-check-input" id="emailEnabled" {% if settings.email_notifications_enabled %}checked{% endif %}>
+                    <label class="form-check-label" for="emailEnabled">Enable email notifications</label>
+                </div>
+                <button type="submit" class="btn btn-custom">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

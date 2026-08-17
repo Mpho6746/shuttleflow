@@ -1,0 +1,24 @@
+from django.contrib import admin
+from .models import Vehicle, ScheduledTrip, Booking
+
+@admin.register(Vehicle)
+class VehicleAdmin(admin.ModelAdmin):
+    list_display = ('make', 'model', 'license_plate', 'capacity', 'status')
+    list_filter = ('status',)
+    search_fields = ('make', 'model', 'license_plate')
+
+@admin.register(ScheduledTrip)
+class ScheduledTripAdmin(admin.ModelAdmin):
+    list_display = ('route', 'vehicle', 'departure_time', 'seats_left_display')
+    list_filter = ('departure_time', 'route')
+    
+    def seats_left_display(self, obj):
+        return f"{obj.seats_available} / {obj.vehicle.capacity}"
+    seats_left_display.short_description = "Seats Available"
+
+@admin.register(Booking)
+class BookingAdmin(admin.ModelAdmin):
+    list_display = ('id', 'customer_name', 'trip', 'passenger_count', 'total_price', 'status')
+    list_filter = ('status', 'created_at')
+    search_fields = ('customer_name', 'customer_phone', 'customer_email')
+    raw_id_fields = ('trip',)  # Makes it easy to search trips if you have hundreds of them

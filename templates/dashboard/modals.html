@@ -1,0 +1,132 @@
+<!-- Add Trip Modal -->
+<div class="modal fade" id="addTripModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="background-color: var(--bg-card); color: var(--text-primary);">
+            <div class="modal-header" style="border-bottom: 1px solid var(--border-color);">
+                <h5 class="modal-title"><i class="fas fa-plus me-2" style="color: var(--accent-color);"></i>Schedule New Trip</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(1);"></button>
+            </div>
+            <form method="POST" action="{% url 'add_trip' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Vehicle</label>
+                        <select name="vehicle" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                            <option value="">Select Vehicle</option>
+                            {% for vehicle in fleet %}
+                            <option value="{{ vehicle.id }}">{{ vehicle.name }} ({{ vehicle.vehicle_number }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Origin</label>
+                        <input type="text" name="origin" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Destination</label>
+                        <input type="text" name="destination" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Departure Time</label>
+                        <input type="datetime-local" name="departure_time" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Arrival Time</label>
+                        <input type="datetime-local" name="arrival_time" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid var(--border-color);">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-custom">Schedule Trip</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Vehicle Modal -->
+<div class="modal fade" id="addVehicleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="background-color: var(--bg-card); color: var(--text-primary);">
+            <div class="modal-header" style="border-bottom: 1px solid var(--border-color);">
+                <h5 class="modal-title"><i class="fas fa-bus me-2" style="color: var(--accent-color);"></i>Add New Vehicle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(1);"></button>
+            </div>
+            <form method="POST" action="{% url 'add_vehicle' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Vehicle Number</label>
+                        <input type="text" name="vehicle_number" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Vehicle Name</label>
+                        <input type="text" name="name" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Capacity</label>
+                        <input type="number" name="capacity" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select name="status" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);">
+                            <option value="active">Active</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid var(--border-color);">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-custom">Add Vehicle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Create Booking Modal -->
+<div class="modal fade" id="createBookingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="background-color: var(--bg-card); color: var(--text-primary);">
+            <div class="modal-header" style="border-bottom: 1px solid var(--border-color);">
+                <h5 class="modal-title"><i class="fas fa-phone me-2" style="color: var(--accent-color);"></i>New Phone Booking</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(1);"></button>
+            </div>
+            <form method="POST" action="{% url 'create_booking' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Select Trip</label>
+                        <select name="trip" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                            <option value="">Select Trip</option>
+                            {% for trip in upcoming_trips %}
+                            <option value="{{ trip.id }}">{{ trip.origin }} → {{ trip.destination }} ({{ trip.departure_time|date:"H:i" }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Passenger Name</label>
+                        <input type="text" name="passenger_name" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="passenger_email" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" name="passenger_phone" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Number of Seats</label>
+                        <input type="number" name="passenger_count" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" value="1" min="1">
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid var(--border-color);">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-custom">Create Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Booking Settings - Tendani Shuttle & Tours{% endblock %}
+{% block page_title %}Booking Settings{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        {% include 'dashboard/settings/sidebar.html' with active='booking' %}
+    </div>
+    <div class="col-md-9">
+        <div class="card-custom">
+            <h4 class="mb-3"><i class="fas fa-ticket-alt me-2" style="color: var(--accent-color);"></i>Booking Settings</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Booking Lead Time (hours)</label>
+                            <input type="number" name="booking_lead_time_hours" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" value="{{ settings.booking_lead_time_hours }}">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Cancellation Policy (hours before trip)</label>
+                            <input type="number" name="cancellation_policy_hours" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" value="{{ settings.cancellation_policy_hours }}">
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Max Passengers Per Booking</label>
+                    <input type="number" name="max_passengers_per_booking" class="form-control" style="background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color);" value="{{ settings.max_passengers_per_booking }}">
+                </div>
+                <div class="form-check mb-3">
+                    <input type="checkbox" name="allow_online_bookings" class="form-check-input" id="allowOnline" {% if settings.allow_online_bookings %}checked{% endif %}>
+                    <label class="form-check-label" for="allowOnline">Allow online bookings</label>
+                </div>
+                <div class="form-check mb-3">
+                    <input type="checkbox" name="require_driver_assignment" class="form-check-input" id="requireDriver" {% if settings.require_driver_assignment %}checked{% endif %}>
+                    <label class="form-check-label" for="requireDriver">Require driver assignment before confirming trip</label>
+                </div>
+                <button type="submit" class="btn btn-custom">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
