@@ -257,7 +257,7 @@
             <li>
                 <a href="{% url 'bookings' %}" class="menu-item">
     <i class="fas fa-ticket-alt"></i> Bookings
-    <span class="badge bg-danger">18</span>
+    <span class="badge bg-danger">{{ total_bookings_count }}</span>
 </a>
             </li>
             <li><a href="{% url 'dispatch' %}" class="menu-item"><i class="fas fa-truck"></i> Dispatch</a></li>
