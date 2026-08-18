@@ -2,50 +2,79 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h2><i class="fas fa-route me-2"></i>Trips</h2>
-        <p class="text-secondary mb-0">Manage scheduled trips and dispatch.</p>
+        <h2><i class="fas fa-calendar-plus me-2"></i>Schedule Trip</h2>
+        <p class="text-secondary mb-0">Create a new trip and assign a vehicle and driver.</p>
     </div>
-    <a href="{% url 'add_trip' %}" class="btn-custom">
-        <i class="fas fa-calendar-plus me-2"></i>Schedule Trip
+    <a href="{% url 'trips' %}" class="btn-custom">
+        <i class="fas fa-arrow-left me-2"></i>Back to Trips
     </a>
 </div>
-
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
 <div class="card-custom">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="mb-0">All Trips</h5>
-        <input type="text" placeholder="Search trips..." class="form-control" style="max-width: 250px;">
-    </div>
-    <div class="table-responsive">
-        <table class="table table-custom">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Pickup Time</th>
-                    <th>Type</th>
-                    <th>Route</th>
-                    <th>Vehicle</th>
-                    <th>Driver</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for trip in trips %}
-                <tr>
-                    <td>#{{ trip.id }}</td>
-                    <td>{{ trip.pickup_time|date:"d M Y H:i" }}</td>
-                    <td>{{ trip.get_trip_type_display }}</td>
-                    <td>{{ trip.pickup_location }} <i class="fas fa-arrow-right mx-1"></i> {{ trip.dropoff_location }}</td>
-                    <td>{{ trip.vehicle }}</td>
-                    <td>{{ trip.driver|default:"Unassigned" }}</td>
-                    <td><span class="badge-status badge-{{ trip.status }}">{{ trip.get_status_display }}</span></td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="7" class="text-center text-secondary py-3">No trips have been scheduled yet.</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Trip Type</label>
+                <select name="trip_type" class="form-select" required>
+                    <option value="">-- Select Type --</option>
+                    {% for value, label in trip_types %}
+                    <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Vehicle</label>
+                <select name="vehicle" class="form-select" required>
+                    <option value="">-- Select Vehicle --</option>
+                    {% for vehicle in vehicles %}
+                    <option value="{{ vehicle.id }}">{{ vehicle }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Driver (optional)</label>
+                <select name="driver" class="form-select">
+                    <option value="">-- No Driver Assigned --</option>
+                    {% for driver in drivers %}
+                    <option value="{{ driver.id }}">{{ driver }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Fare Amount (R)</label>
+                <input type="number" name="fare_amount" class="form-control" step="0.01" value="0">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Pickup Location</label>
+                <input type="text" name="pickup_location" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Dropoff Location</label>
+                <input type="text" name="dropoff_location" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Pickup Time</label>
+                <input type="datetime-local" name="pickup_time" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Dropoff Time (optional)</label>
+                <input type="datetime-local" name="dropoff_time" class="form-control">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Notes</label>
+                <textarea name="notes" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn-custom">
+                <i class="fas fa-check me-2"></i>Schedule Trip
+            </button>
+        </div>
+    </form>
 </div>
 {% endblock %}
