@@ -16,6 +16,7 @@ urlpatterns = [
     path("add-payment/", views.add_payment, name="add_payment"),
     path("invoices/", views.invoices, name="invoices"),
     path("add-invoice/", views.add_invoice, name="add_invoice"),
+    path("invoices/<int:invoice_id>/", views.invoice_detail, name="invoice_detail"),
     path("customers/", views.customers, name="customers"),
     path("routes/", views.routes, name="routes"),
     path("add-route/", views.add_route, name="add_route"),
@@ -41,4 +42,8 @@ urlpatterns = [
     path("settings/logs/", views.settings_logs, name="settings_logs"),
     path("settings/clear-logs/", views.clear_logs, name="clear_logs"),
     path("api/save-theme/", views.save_theme_ajax, name="save_theme_ajax"),
+
+    path("welcome/", views.public_home, name="public_home"),
+    path("book-now/", views.public_book, name="public_book"),
+    path("booking-requests/", views.booking_requests, name="booking_requests"),
 ]

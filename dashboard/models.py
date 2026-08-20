@@ -280,3 +280,26 @@ class Expense(models.Model):
 
     def __str__(self):
         return f"{self.get_category_display()} - R{self.amount} ({self.expense_date})"
+
+class BookingRequest(models.Model):
+    """Public booking inquiries submitted via the website"""
+    REQUEST_STATUS = [
+        ('new', 'New'),
+        ('contacted', 'Contacted'),
+        ('converted', 'Converted to Booking'),
+        ('cancelled', 'Cancelled'),
+    ]
+
+    customer_name = models.CharField(max_length=200)
+    customer_email = models.EmailField()
+    customer_phone = models.CharField(max_length=15)
+    pickup_location = models.CharField(max_length=300)
+    dropoff_location = models.CharField(max_length=300)
+    preferred_date = models.DateField()
+    passenger_count = models.IntegerField(default=1)
+    message = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=REQUEST_STATUS, default='new')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.customer_name} - {self.pickup_location} to {self.dropoff_location}"

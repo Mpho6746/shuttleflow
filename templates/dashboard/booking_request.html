@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="fas fa-inbox me-2"></i>Booking Requests</h2>
+        <p class="text-secondary mb-0">Incoming requests submitted via the public website.</p>
+    </div>
+</div>
+
+<div class="card-custom">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Contact</th>
+                    <th>Route</th>
+                    <th>Preferred Date</th>
+                    <th>Passengers</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Received</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td>{{ req.customer_name }}</td>
+                    <td>{{ req.customer_phone }}<br><small class="text-secondary">{{ req.customer_email }}</small></td>
+                    <td>{{ req.pickup_location }} <i class="fas fa-arrow-right mx-1"></i> {{ req.dropoff_location }}</td>
+                    <td>{{ req.preferred_date|date:"d M Y" }}</td>
+                    <td>{{ req.passenger_count }}</td>
+                    <td>{{ req.message|default:"—"|truncatechars:40 }}</td>
+                    <td><span class="badge-status badge-{{ req.status }}">{{ req.get_status_display }}</span></td>
+                    <td>{{ req.created_at|date:"d M Y H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center text-secondary py-3">No booking requests yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tendani Shuttle & Tours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-card: #1c2333;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --border-color: #30363d;
+            --accent-color: #58a6ff;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .hero {
+            padding: 5rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hero h1 { font-weight: 700; font-size: 2.5rem; }
+        .hero p { color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; margin: 1rem auto; }
+        .btn-custom {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        .btn-custom:hover { background-color: #1f6feb; color: #fff; }
+        .card-custom {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: 100%;
+            text-align: center;
+        }
+        .card-custom i { font-size: 2rem; color: var(--accent-color); margin-bottom: 1rem; }
+        .section { padding: 3rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+        .areas-badge {
+            display: inline-block;
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent-color);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            margin: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <i class="fas fa-bus fa-2x mb-3" style="color: var(--accent-color);"></i>
+        <h1>Tendani Shuttle & Tours (Pty) Ltd</h1>
+        <p>24/7 professional transport and tour operating services in South Africa — safe, reliable, comfortable, and punctual travel solutions.</p>
+        <a href="{% url 'public_book' %}" class="btn-custom">
+            <i class="fas fa-calendar-check me-2"></i>Book a Trip
+        </a>
+    </div>
+
+    <div class="section">
+        <h2 class="text-center mb-4">Our Services</h2>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card-custom">
+                    <i class="fas fa-briefcase"></i>
+                    <h5>Corporate Travel</h5>
+                    <p style="color: var(--text-secondary);">Executive transfers and corporate travel solutions.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-custom">
+                    <i class="fas fa-users"></i>
+                    <h5>Group Transport</h5>
+                    <p style="color: var(--text-secondary);">Group travel for special events and functions.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-custom">
+                    <i class="fas fa-route"></i>
+                    <h5>Long-Distance Shuttle</h5>
+                    <p style="color: var(--text-secondary);">Point-to-point shuttle services across South Africa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section text-center">
+        <h2 class="mb-4">Areas of Operation</h2>
+        <div>
+            <span class="areas-badge">Gauteng</span>
+            <span class="areas-badge">Durban</span>
+            <span class="areas-badge">Cape Town</span>
+            <span class="areas-badge">East London</span>
+            <span class="areas-badge">Pietermaritzburg</span>
+            <span class="areas-badge">Port Elizabeth</span>
+            <span class="areas-badge">Bloemfontein</span>
+            <span class="areas-badge">Kimberley</span>
+        </div>
+    </div>
+
+    <div class="section text-center" style="border-top: 1px solid var(--border-color);">
+        <h2 class="mb-3">Ready to travel with us?</h2>
+        <a href="{% url 'public_book' %}" class="btn-custom">
+            <i class="fas fa-calendar-check me-2"></i>Request a Booking
+        </a>
+    </div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tendani Shuttle & Tours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% load static %}
+    <style>
+        :root {
+            --brand-navy: #1a2a6c;
+            --brand-red: #b21f1f;
+            --brand-gold: #fdbb2d;
+            --bg-primary: #0d1117;
+            --bg-card: #1c2333;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --border-color: #30363d;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-red) 100%);
+            padding: 5rem 1.5rem;
+            text-align: center;
+            color: #fff;
+        }
+        .hero h1 { font-weight: 700; font-size: 2.5rem; }
+        .hero p { opacity: 0.9; font-size: 1.2rem; max-width: 600px; margin: 1rem auto; }
+        .btn-brand {
+            background-color: var(--brand-gold);
+            color: #1a1a1a;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        .btn-brand:hover { background-color: #ffcc4d; color: #1a1a1a; }
+        .card-custom {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: 100%;
+            text-align: center;
+        }
+        .card-custom i { font-size: 2rem; color: var(--brand-gold); margin-bottom: 1rem; }
+        .section { padding: 3rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+        .network-img { max-width: 100%; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <i class="fas fa-bus fa-2x mb-3"></i>
+        <h1>Tendani Shuttle & Tours (Pty) Ltd</h1>
+        <p>24/7 professional transport and tour operating services in South Africa — safe, reliable, comfortable, and punctual travel solutions.</p>
+        <a href="{% url 'public_book' %}" class="btn-brand">
+            <i class="fas fa-calendar-check me-2"></i>Book a Trip
+        </a>
+    </div>
+
+    <div class="section">
+        <h2 class="text-center mb-4">Our Services</h2>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card-custom">
+                    <i class="fas fa-briefcase"></i>
+                    <h5>Corporate Travel</h5>
+                    <p style="color: var(--text-secondary);">Executive transfers and corporate travel solutions.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-custom">
+                    <i class="fas fa-users"></i>
+                    <h5>Group Transport</h5>
+                    <p style="color: var(--text-secondary);">Group travel for special events and functions.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-custom">
+                    <i class="fas fa-route"></i>
+                    <h5>Long-Distance Shuttle</h5>
+                    <p style="color: var(--text-secondary);">Point-to-point shuttle services across South Africa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section text-center">
+        <h2 class="mb-4">Our National Network</h2>
+        <img src="{% static 'images/network-map.jpg' %}" alt="Tendani Shuttle Network Map" class="network-img">
+    </div>
+
+    <div class="section text-center" style="border-top: 1px solid var(--border-color);">
+        <h2 class="mb-3">Ready to travel with us?</h2>
+        <a href="{% url 'public_book' %}" class="btn-brand">
+            <i class="fas fa-calendar-check me-2"></i>Request a Booking
+        </a>
+    </div>
+</body>
+</html>

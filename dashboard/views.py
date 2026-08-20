@@ -8,7 +8,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import Group, Permission
 from .models import Vehicle, Driver, Trip, Booking, Payment
-from .models import CompanySettings, SystemLog, Invoice, Route, Expense
+from .models import CompanySettings, SystemLog, Invoice, Route, Expense, BookingRequest
 
 import datetime
 import json
@@ -890,3 +890,35 @@ def reports(request):
     }
 
     return render(request, 'dashboard/reports.html', context)
+
+def public_home(request):
+    return render(request, 'public/home.html')
+
+
+def public_book(request):
+    if request.method == 'POST':
+        BookingRequest.objects.create(
+            customer_name=request.POST.get('customer_name'),
+            customer_email=request.POST.get('customer_email'),
+            customer_phone=request.POST.get('customer_phone'),
+            pickup_location=request.POST.get('pickup_location'),
+            dropoff_location=request.POST.get('dropoff_location'),
+            preferred_date=request.POST.get('preferred_date'),
+            passenger_count=request.POST.get('passenger_count', 1),
+            message=request.POST.get('message', ''),
+        )
+        messages.success(request, "Your booking is confirmed! Our team will contact you shortly with trip details.")
+        return redirect('public_book')
+
+    return render(request, 'public/book.html')
+
+
+@login_required
+def booking_requests(request):
+    requests_list = BookingRequest.objects.all().order_by('-created_at')
+    return render(request, 'dashboard/booking_requests.html', {'requests': requests_list})
+
+@login_required
+def invoice_detail(request, invoice_id):
+    invoice = get_object_or_404(Invoice, id=invoice_id)
+    return render(request, 'dashboard/invoice_detail.html', {'invoice': invoice})

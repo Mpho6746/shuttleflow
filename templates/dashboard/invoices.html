@@ -20,7 +20,8 @@
                     <th>Amount</th>
                     <th>Issue Date</th>
                     <th>Due Date</th>
-                    <th>Status</th>
+                    <th>Status</th>                    
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -32,6 +33,7 @@
                     <td>{{ invoice.issue_date|date:"d M Y" }}</td>
                     <td>{{ invoice.due_date|date:"d M Y" }}</td>
                     <td><span class="badge-status badge-{{ invoice.status }}">{{ invoice.get_status_display }}</span></td>
+                    <td><a href="{% url 'invoice_detail' invoice.id %}" class="btn-custom" style="padding: 0.25rem 0.75rem; font-size: 0.85rem;">View</a></td>
                 </tr>
                 {% empty %}
                 <tr>
